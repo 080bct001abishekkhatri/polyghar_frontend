@@ -32,7 +32,11 @@ export default async function ProductPage({ params }) {
         <Link href="/shop">Shop</Link> <span>/</span> {product.name}
       </p>
       <div className="product">
-        <ProductGallery images={product.gallery} title={product.name} />
+        <ProductGallery
+          images={product.gallery}
+          title={product.name}
+          modelUrl={product.modelUrl}
+        />
         <div className="product__info">
           <span className="tag">{product.categoryLabel}</span>
           <h1>{product.name}</h1>

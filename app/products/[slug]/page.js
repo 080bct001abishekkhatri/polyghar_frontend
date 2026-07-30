@@ -56,6 +56,10 @@ export default async function ProductPage({ params }) {
             ))}
           </dl>
 
+          {product.designCredit && (
+            <p className="design-credit">{product.designCredit}</p>
+          )}
+
           <WhatsAppButton href={productOrderLink(settings, product)}>
             Order on WhatsApp
           </WhatsAppButton>

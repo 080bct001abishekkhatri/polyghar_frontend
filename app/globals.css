@@ -747,3 +747,11 @@ h3 { font-size: 1.15rem; }
   font-size: 1.3rem;
   color: var(--accent);
 }
+
+.design-credit {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--line);
+  padding-left: 0.7rem;
+  margin-bottom: 1.1rem;
+}

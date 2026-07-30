@@ -3,7 +3,6 @@ import Link from "next/link";
 import { getProduct, getSettings } from "@/lib/api";
 import ProductGallery from "@/components/ProductGallery";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import MobileOrderBar from "@/components/MobileOrderBar";
 import { productOrderLink } from "@/lib/whatsapp";
 
 export async function generateMetadata({ params }) {
@@ -30,7 +29,7 @@ export default async function ProductPage({ params }) {
   const orderLink = productOrderLink(settings, product);
 
   return (
-    <section className="section container has-order-bar">
+    <section className="section container">
       <p className="crumbs">
         <Link href="/shop">Shop</Link> <span>/</span> {product.name}
       </p>
@@ -70,12 +69,6 @@ export default async function ProductPage({ params }) {
           </p>
         </div>
       </div>
-
-      <MobileOrderBar
-        price={product.priceDisplay}
-        href={orderLink}
-        soldOut={product.soldOut}
-      />
     </section>
   );
 }

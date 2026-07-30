@@ -40,25 +40,26 @@ export default function Backdrop3D() {
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
       camera.position.z = 14;
 
-      const isSmall = window.innerWidth < 700;
+      // Phones get no backdrop at all: cleaner, and saves battery/data.
+      if (window.innerWidth < 760) return;
+
       const ink = new THREE.Color("#57534a");
       const clay = new THREE.Color("#a4501f");
-      const line = new THREE.Color("#c9c0ae");
 
+      // Kept to the far edges and behind the content, so it reads as texture
+      // rather than clutter.
       const defs = [
-        { geo: new THREE.IcosahedronGeometry(2.6, 0), color: clay, pos: [-6.5, 3, -4], spin: 0.12 },
-        { geo: new THREE.TorusKnotGeometry(1.5, 0.42, 48, 8, 2, 3), color: ink, pos: [6.8, -1, -6], spin: 0.09 },
-        { geo: new THREE.OctahedronGeometry(1.9, 0), color: line, pos: [5.5, 4.5, -8], spin: 0.15 },
-        { geo: new THREE.DodecahedronGeometry(1.6, 0), color: clay, pos: [-5.5, -4.5, -7], spin: 0.1 },
-        { geo: new THREE.IcosahedronGeometry(1.1, 0), color: ink, pos: [0.5, -6, -5], spin: 0.14 },
-      ].slice(0, isSmall ? 3 : 5);
+        { geo: new THREE.IcosahedronGeometry(3.4, 0), color: clay, pos: [-13, 4.5, -10], spin: 0.05 },
+        { geo: new THREE.TorusKnotGeometry(2.0, 0.5, 64, 8, 2, 3), color: ink, pos: [13.5, -3.5, -12], spin: 0.04 },
+        { geo: new THREE.OctahedronGeometry(2.2, 0), color: ink, pos: [11.5, 6.5, -14], spin: 0.06 },
+      ];
 
       const meshes = defs.map((d) => {
         const mat = new THREE.MeshBasicMaterial({
           color: d.color,
           wireframe: true,
           transparent: true,
-          opacity: 0.16,
+          opacity: 0.07,
         });
         const mesh = new THREE.Mesh(d.geo, mat);
         mesh.position.set(...d.pos);
@@ -82,11 +83,11 @@ export default function Backdrop3D() {
       const clock = new THREE.Clock();
       const render = () => {
         const t = clock.getElapsedTime();
-        const s = scrollY * 0.0022;
+        const s = scrollY * 0.0012;
         meshes.forEach((m, i) => {
           m.rotation.x = t * m.userData.spin + s * (i % 2 ? 1.4 : -1);
           m.rotation.y = t * m.userData.spin * 0.8 + s;
-          m.position.y = m.userData.baseY + Math.sin(t * 0.3 + m.userData.seed) * 0.4 + s * (i % 2 ? 2.2 : -1.6);
+          m.position.y = m.userData.baseY + Math.sin(t * 0.22 + m.userData.seed) * 0.3 + s * (i % 2 ? 1.3 : -1.0);
         });
         renderer.render(scene, camera);
         if (!reduceMotion) raf = requestAnimationFrame(render);

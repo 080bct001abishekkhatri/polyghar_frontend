@@ -755,3 +755,135 @@ h3 { font-size: 1.15rem; }
   padding-left: 0.7rem;
   margin-bottom: 1.1rem;
 }
+
+/* ============================================================
+   Device fit — small phones through to very large screens
+   ============================================================ */
+
+html, body {
+  overflow-x: hidden;          /* nothing ever pokes off the side */
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+/* ── phones ── */
+@media (max-width: 560px) {
+  .container { padding-inline: 1rem; }
+
+  .site-header__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-block: 0.7rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    gap: 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+  }
+
+  .hero { padding-top: 2.2rem; padding-bottom: 1.6rem; }
+  .hero__title { font-size: clamp(2.2rem, 11vw, 3rem); }
+  .hero__lede { font-size: 1rem; }
+
+  /* full-width buttons are far easier to hit with a thumb */
+  .hero__actions { flex-direction: column; align-items: stretch; }
+  .hero__actions .btn { text-align: center; }
+  .wa-btn { width: 100%; justify-content: center; }
+
+  .section { padding-block: 2rem; }
+  .section__head { margin-bottom: 1.2rem; }
+  .grid { gap: 1rem; }
+
+  .specs__row { grid-template-columns: 1fr; gap: 0.15rem; padding-block: 0.55rem; }
+  .gallery__thumb { width: 4.2rem; }
+  .cta-band__inner { padding-block: 2rem; }
+  .about__side { padding: 1.2rem 1.1rem 1.4rem; }
+}
+
+/* very small phones */
+@media (max-width: 380px) {
+  .container { padding-inline: 0.85rem; }
+  .wordmark { font-size: 1.2rem; }
+  .site-nav { gap: 0.75rem; font-size: 0.72rem; }
+  .hero__title { font-size: 2rem; }
+}
+
+/* comfortable tap targets on any touch screen */
+@media (pointer: coarse) {
+  .btn, .wa-btn, .site-nav a, .gallery__thumb, .side-links a {
+    min-height: 44px;
+  }
+  .site-nav a { display: inline-flex; align-items: center; }
+}
+
+/* phones held sideways: keep the gallery from filling the screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .gallery__main { aspect-ratio: 16 / 9; }
+  .hero { padding-top: 1.6rem; }
+}
+
+/* big screens: stop lines getting uncomfortably long */
+@media (min-width: 1600px) {
+  :root { --container: 84rem; }
+  .hero__lede, .about p { max-width: 42rem; }
+}
+
+/* ── sticky order bar (phones only) ── */
+
+.order-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--bg-raise);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(29, 27, 22, 0.08);
+}
+
+.order-bar__price {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.order-bar__price span {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.order-bar__price small {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.order-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--wa);
+  color: #fdfcf8;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
+  min-height: 44px;
+}
+
+.order-bar__btn svg { width: 1.05rem; height: 1.05rem; }
+
+@media (max-width: 760px) {
+  .order-bar { display: flex; }
+  /* room so the bar never covers the last line of the page */
+  .has-order-bar { padding-bottom: 5.5rem; }
+}

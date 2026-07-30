@@ -1,14 +1,21 @@
-// Friendly message shown when the Django backend can't be reached.
+// Shown when the backend can't be reached.
+// Customers see a friendly note; the technical hint goes to the browser
+// console (press F12) so buyers never read developer instructions.
 export default function ApiDown() {
   return (
     <div className="api-down">
-      <h2>Our design list is offline right now</h2>
+      <h2>Our design list isn&apos;t loading</h2>
       <p>
-        Can&apos;t reach the store server. Message us on WhatsApp and we&apos;ll
-        sort your order out directly. (If you run this site: check the backend
-        is running and the API URL in
-        <code> config/site.js</code> is correct.)
+        Sorry — we can&apos;t show the designs right now. Message us on
+        WhatsApp and we&apos;ll sort your order out directly.
       </p>
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            'console.warn("Backend unreachable. Start it with: python manage.py ' +
+            'runserver — or check apiUrl in config/site.js (NEXT_PUBLIC_API_URL on Vercel).")',
+        }}
+      />
     </div>
   );
 }

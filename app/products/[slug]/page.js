@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getProduct, getSettings } from "@/lib/api";
 import ProductGallery from "@/components/ProductGallery";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import MobileOrderBar from "@/components/MobileOrderBar";
 import { productOrderLink } from "@/lib/whatsapp";
 
 export async function generateMetadata({ params }) {
@@ -26,8 +27,10 @@ export default async function ProductPage({ params }) {
     ["In stock", product.soldOut ? null : String(product.quantity)],
   ].filter(([, v]) => v);
 
+  const orderLink = productOrderLink(settings, product);
+
   return (
-    <section className="section container">
+    <section className="section container has-order-bar">
       <p className="crumbs">
         <Link href="/shop">Shop</Link> <span>/</span> {product.name}
       </p>
@@ -60,15 +63,19 @@ export default async function ProductPage({ params }) {
             <p className="design-credit">{product.designCredit}</p>
           )}
 
-          <WhatsAppButton href={productOrderLink(settings, product)}>
-            Order on WhatsApp
-          </WhatsAppButton>
+          <WhatsAppButton href={orderLink}>Order on WhatsApp</WhatsAppButton>
           <p className="order-note">
             Opens WhatsApp with this design&apos;s name pre-filled. We&apos;ll
             confirm colour, price, print time and delivery in chat.
           </p>
         </div>
       </div>
+
+      <MobileOrderBar
+        price={product.priceDisplay}
+        href={orderLink}
+        soldOut={product.soldOut}
+      />
     </section>
   );
 }

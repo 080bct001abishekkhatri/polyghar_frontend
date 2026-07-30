@@ -45,24 +45,36 @@ export default function Backdrop3D() {
       const clay = new THREE.Color("#a4501f");
       const line = new THREE.Color("#c9c0ae");
 
+      // A drifting field of wireframe solids. Each one turns on its own axis
+      // at its own speed, so the pattern never repeats.
       const defs = [
-        { geo: new THREE.IcosahedronGeometry(2.6, 0), color: clay, pos: [-6.5, 3, -4], spin: 0.12 },
-        { geo: new THREE.TorusKnotGeometry(1.5, 0.42, 48, 8, 2, 3), color: ink, pos: [6.8, -1, -6], spin: 0.09 },
-        { geo: new THREE.OctahedronGeometry(1.9, 0), color: line, pos: [5.5, 4.5, -8], spin: 0.15 },
-        { geo: new THREE.DodecahedronGeometry(1.6, 0), color: clay, pos: [-5.5, -4.5, -7], spin: 0.1 },
-        { geo: new THREE.IcosahedronGeometry(1.1, 0), color: ink, pos: [0.5, -6, -5], spin: 0.14 },
-      ].slice(0, isSmall ? 3 : 5);
+        { geo: new THREE.IcosahedronGeometry(2.6, 0),               color: clay, pos: [-7.0, 3.5, -4],   spin: 0.34, tilt: 1.0 },
+        { geo: new THREE.TorusKnotGeometry(1.5, 0.42, 64, 10, 2, 3), color: ink,  pos: [7.2, -1.5, -6],  spin: 0.26, tilt: -0.7 },
+        { geo: new THREE.OctahedronGeometry(1.9, 0),                color: line, pos: [5.8, 5.0, -8],    spin: 0.42, tilt: 0.8 },
+        { geo: new THREE.DodecahedronGeometry(1.7, 0),              color: clay, pos: [-6.0, -4.6, -7],  spin: 0.30, tilt: -1.1 },
+        { geo: new THREE.TorusGeometry(1.7, 0.5, 12, 28),           color: ink,  pos: [0.8, -6.5, -5],   spin: 0.38, tilt: 0.6 },
+        { geo: new THREE.TetrahedronGeometry(1.6, 0),               color: line, pos: [-8.5, -0.5, -9],  spin: 0.46, tilt: -0.9 },
+        { geo: new THREE.IcosahedronGeometry(1.2, 1),               color: ink,  pos: [8.6, 3.2, -10],   spin: 0.24, tilt: 1.2 },
+        { geo: new THREE.TorusKnotGeometry(1.1, 0.34, 56, 8, 3, 4), color: clay, pos: [-2.5, 6.4, -9],   spin: 0.28, tilt: -0.5 },
+        { geo: new THREE.OctahedronGeometry(1.3, 0),                color: ink,  pos: [3.4, -3.4, -3.5], spin: 0.50, tilt: 0.9 },
+        { geo: new THREE.ConeGeometry(1.5, 2.6, 7, 1),              color: line, pos: [-4.0, 0.6, -11],  spin: 0.32, tilt: -1.0 },
+      ].slice(0, isSmall ? 4 : 10);
 
       const meshes = defs.map((d) => {
         const mat = new THREE.MeshBasicMaterial({
           color: d.color,
           wireframe: true,
           transparent: true,
-          opacity: 0.16,
+          opacity: 0.15,
         });
         const mesh = new THREE.Mesh(d.geo, mat);
         mesh.position.set(...d.pos);
-        mesh.userData = { spin: d.spin, baseY: d.pos[1], seed: Math.random() * Math.PI * 2 };
+        mesh.userData = {
+          spin: d.spin,
+          tilt: d.tilt,
+          baseY: d.pos[1],
+          seed: Math.random() * Math.PI * 2,
+        };
         scene.add(mesh);
         return mesh;
       });
@@ -78,23 +90,29 @@ export default function Backdrop3D() {
       };
       resize();
 
+      // If the visitor's system asks for less motion we don't stop entirely —
+      // we just turn much more slowly, which stays comfortable to look at.
+      const speed = reduceMotion ? 0.18 : 1;
+
       let raf = 0;
       const clock = new THREE.Clock();
       const render = () => {
-        const t = clock.getElapsedTime();
+        const t = clock.getElapsedTime() * speed;
         const s = scrollY * 0.0022;
         meshes.forEach((m, i) => {
-          m.rotation.x = t * m.userData.spin + s * (i % 2 ? 1.4 : -1);
-          m.rotation.y = t * m.userData.spin * 0.8 + s;
-          m.position.y = m.userData.baseY + Math.sin(t * 0.3 + m.userData.seed) * 0.4 + s * (i % 2 ? 2.2 : -1.6);
+          const { spin, tilt, baseY, seed } = m.userData;
+          m.rotation.x = t * spin + s * (i % 2 ? 1.4 : -1);
+          m.rotation.y = t * spin * 0.85 + s;
+          m.rotation.z = t * spin * tilt * 0.4;
+          m.position.y = baseY + Math.sin(t * 0.3 + seed) * 0.4 + s * (i % 2 ? 2.2 : -1.6);
         });
         renderer.render(scene, camera);
-        if (!reduceMotion) raf = requestAnimationFrame(render);
+        raf = requestAnimationFrame(render);
       };
 
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", resize);
-      render(); // renders once even with reduced motion (static backdrop)
+      render();
 
       cleanup = () => {
         cancelAnimationFrame(raf);

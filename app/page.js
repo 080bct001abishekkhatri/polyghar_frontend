@@ -14,18 +14,19 @@ export default async function HomePage() {
   return (
     <>
       <section className="hero container">
-        <p className="eyebrow">{settings.location} · Blender artist</p>
+        <p className="eyebrow">{settings.location} · 3D printing</p>
         <h1 className="hero__title">
-          Original 3D models,<br />built one polygon<br />at a time<span className="accent">.</span>
+          We print it,<br />you keep it<span className="accent">.</span>
         </h1>
         <p className="hero__lede">
-          I model, texture and light everything myself in Blender — game-ready
-          assets, archviz pieces and full custom commissions. Browse the shop,
-          then order directly over WhatsApp. No checkout, no middleman.
+          Pick a design from the shop and we print it for you — or send us your
+          own design and we&apos;ll print that instead. Message us on WhatsApp,
+          agree the details, collect or get it delivered. No checkout, no
+          middleman.
         </p>
         <div className="hero__actions">
-          <Link href="/shop" className="btn">Browse the shop</Link>
-          <Link href="/custom" className="btn btn--ghost">Request a custom build</Link>
+          <Link href="/shop" className="btn">Browse designs</Link>
+          <Link href="/custom" className="btn btn--ghost">Send your own design</Link>
         </div>
       </section>
 
@@ -45,8 +46,8 @@ export default async function HomePage() {
       {featured.length > 0 && (
         <section className="section container">
           <div className="section__head">
-            <h2>Featured models</h2>
-            <Link href="/shop" className="text-link">View full catalog →</Link>
+            <h2>Popular prints</h2>
+            <Link href="/shop" className="text-link">See all designs →</Link>
           </div>
           <div className="grid">
             {featured.map((p) => <ProductCard key={p.slug} product={p} />)}
@@ -57,12 +58,13 @@ export default async function HomePage() {
       <section className="cta-band">
         <div className="container cta-band__inner">
           <div>
-            <h2>Need something that doesn&apos;t exist yet?</h2>
-            <p>I take on custom commissions — props, buildings, characters,
-               product renders. Describe it, get a quote, receive the files.</p>
+            <h2>Got your own design?</h2>
+            <p>Send us your file — or just a photo, sketch or description of
+               what you want. We&apos;ll tell you if it can be printed, what it
+               costs, and how long it takes.</p>
           </div>
           <WhatsAppButton href={customBuildLink(settings)}>
-            Request a custom build
+            Request a custom print
           </WhatsAppButton>
         </div>
       </section>

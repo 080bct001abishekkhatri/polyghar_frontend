@@ -3,7 +3,7 @@ import { getSettings } from "@/lib/api";
 
 const links = [
   { href: "/shop", label: "Shop" },
-  { href: "/custom", label: "Custom Builds" },
+  { href: "/custom", label: "Custom Prints" },
   { href: "/about", label: "About" },
 ];
 

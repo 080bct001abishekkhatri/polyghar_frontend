@@ -14,7 +14,7 @@ export async function generateMetadata() {
       default: `${s.brandName} — ${s.tagline}`,
       template: `%s — ${s.brandName}`,
     },
-    description: `Original 3D models built in Blender in ${s.location}. Ordered directly over WhatsApp.`,
+    description: `3D printing in ${s.location} — ready-made designs printed to order, or send your own design. Ordered directly over WhatsApp.`,
   };
 }
 

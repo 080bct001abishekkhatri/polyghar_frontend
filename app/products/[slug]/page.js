@@ -18,12 +18,12 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const specRows = [
-    ["Poly count", product.specs.polyCount],
-    ["Formats", product.specs.formats],
-    ["Textures", product.specs.textures],
-    ["Build time", product.specs.buildTime],
+    ["Material", product.specs.material],
+    ["Size", product.specs.dimensions],
+    ["Colours", product.specs.colours],
+    ["Finish", product.specs.finish],
+    ["Ready in", product.specs.buildTime],
     ["In stock", product.soldOut ? null : String(product.quantity)],
-    ["License", product.specs.license],
   ].filter(([, v]) => v);
 
   return (
@@ -36,13 +36,14 @@ export default async function ProductPage({ params }) {
           images={product.gallery}
           title={product.name}
           modelUrl={product.modelUrl}
+          slug={product.slug}
         />
         <div className="product__info">
           <span className="tag">{product.categoryLabel}</span>
           <h1>{product.name}</h1>
           <p className="product__price">{product.priceDisplay}</p>
           {product.soldOut && (
-            <p className="product__soldout">Currently sold out — message me about a restock.</p>
+            <p className="product__soldout">Out of stock right now — message us and we&apos;ll print a new one.</p>
           )}
           <p className="product__desc">{product.description}</p>
 
@@ -59,8 +60,8 @@ export default async function ProductPage({ params }) {
             Order on WhatsApp
           </WhatsAppButton>
           <p className="order-note">
-            Opens WhatsApp with this model&apos;s name pre-filled. I&apos;ll
-            confirm availability, payment and delivery in chat.
+            Opens WhatsApp with this design&apos;s name pre-filled. We&apos;ll
+            confirm colour, price, print time and delivery in chat.
           </p>
         </div>
       </div>

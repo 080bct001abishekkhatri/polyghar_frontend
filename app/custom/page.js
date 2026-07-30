@@ -3,17 +3,17 @@ import ProductCard from "@/components/ProductCard";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { customBuildLink } from "@/lib/whatsapp";
 
-export const metadata = { title: "Custom Builds" };
+export const metadata = { title: "Custom Prints" };
 
 const steps = [
-  { n: "01", title: "Describe it",
-    body: "Send me a message on WhatsApp with what you need — reference images, sketches, or just words. The more detail, the better the quote." },
-  { n: "02", title: "Get a quote",
-    body: "I'll reply with a price and timeline based on complexity. Simple props take days; detailed buildings or characters take longer." },
-  { n: "03", title: "Build & review",
-    body: "I share work-in-progress renders as I go, so you can request changes early instead of at the end." },
-  { n: "04", title: "Delivery",
-    body: "You receive the final files (.blend, .fbx, .obj — whatever you need) once payment is settled. Local payment methods accepted." },
+  { n: "01", title: "Send what you have",
+    body: "A 3D file (.stl, .obj, .step, .3mf), a photo, a sketch, or just a description on WhatsApp. Anything we can work from." },
+  { n: "02", title: "We check and quote",
+    body: "We'll tell you if it can be printed as-is, suggest a material and size, and give you a price and timeline." },
+  { n: "03", title: "We print it",
+    body: "Printing starts once you confirm. For bigger jobs we send a photo partway through so there are no surprises." },
+  { n: "04", title: "Collect or delivery",
+    body: "Pick it up, or we arrange delivery. Payment settled locally — eSewa, Khalti, bank transfer or cash." },
 ];
 
 export default async function CustomPage() {
@@ -24,10 +24,13 @@ export default async function CustomPage() {
     <>
       <section className="section container">
         <div className="page-head">
-          <h1>Custom builds</h1>
-          <p>If it can be modeled, I can build it — game props, buildings,
-             heritage reconstructions, product visualizations. Here&apos;s how
-             a commission works.</p>
+          <h1>Custom prints</h1>
+          <p>
+            Have something specific in mind? Send us your own design and we&apos;ll
+            print it — replacement parts, prototypes, gifts, props, signage,
+            models. No design file? Tell us what you need and we&apos;ll work it
+            out together.
+          </p>
         </div>
         <ol className="steps">
           {steps.map((s) => (
@@ -40,7 +43,7 @@ export default async function CustomPage() {
         </ol>
         <div className="custom-cta">
           <WhatsAppButton href={customBuildLink(settings)}>
-            Request a custom build
+            Request a custom print
           </WhatsAppButton>
           <p className="order-note">Opens WhatsApp with a starter message — just fill in what you need.</p>
         </div>
@@ -48,7 +51,7 @@ export default async function CustomPage() {
 
       {samples.length > 0 && (
         <section className="section container">
-          <div className="section__head"><h2>Past commission work</h2></div>
+          <div className="section__head"><h2>Custom jobs we&apos;ve printed</h2></div>
           <div className="grid">
             {samples.map((p) => <ProductCard key={p.slug} product={p} />)}
           </div>
